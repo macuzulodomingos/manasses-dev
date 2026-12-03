@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================
+   THEME (Tailwind v4)
+========================= */
+@theme {
+  /* Tema claro (mesmo fundo do hero) */
+  --color-background: hsl(0 0% 96%); /* #F5F5F5 */
+  --color-foreground: hsl(0 0% 9%); /* neutral-900 */
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(0 0% 9%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(0 0% 9%);
+  /* Azul mais escuro para texto pequeno legível sobre fundo claro (≥4.5:1) */
+  --color-primary: hsl(224 76% 48%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(263 70% 50%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  /* Verde = ação WhatsApp. Contraste ≥4.5:1 com texto branco */
+  --color-complementary: hsl(142 72% 29%);
+  --color-muted: hsl(0 0% 91%);
+  --color-muted-foreground: hsl(0 0% 38%); /* ~6:1 sobre o fundo */
+  --color-accent: hsl(263 70% 50%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 72% 45%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(0 0% 90%); /* neutral-200 */
+  --color-input: hsl(0 0% 90%);
+  --color-ring: hsl(224 76% 48%);
+  --radius-lg: 1.5rem;
+
+  /* `font-display` é usado nos componentes: aponta para a fonte de títulos */
+  --font-display: var(--font-heading);
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-service-in: service-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+/* Âncoras não ficam escondidas atrás do navbar fixo */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+/* Foco visível em links e botões simples */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================
+   UTILITIES (declaradas com @utility para suportar hover:, md:, etc.)
+========================= */
+@utility gradient-text {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  background-clip: text;
+  color: transparent;
+}
+@utility gradient-bg {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+}
+/* Cartão no estilo do hero: branco, borda clara, cantos grandes e sombra suave.
+   (O nome mantém-se para não mexer em todos os componentes.) */
+@utility gradient-border {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.04);
+}
+@utility glow {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 40px rgb(0 0 0 / 0.08);
+}
+@utility glow-sm {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 28px rgb(0 0 0 / 0.08);
+}
+@utility section-padding {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+/* Contentor único para todas as secções: bordas esquerda/direita alinhadas
+   e respiro lateral que cresce com o ecrã (20px → 40px). Conteúdo até 1280px,
+   para não ficar demasiado largo em portáteis com zoom a 100%. */
+@utility container-custom {
+  width: 100%;
+  max-width: calc(80rem + 2 * clamp(1.25rem, 4vw, 2.5rem));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Escala tipográfica */
+@utility section-lead {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.7;
+  color: var(--color-muted-foreground);
+  text-wrap: pretty;
+  @media (width >= 48rem) {
+    font-size: 1.25rem; /* 20px */
+  }
+}
+@utility body-text {
+  font-size: 1rem; /* 16px */
+  line-height: 1.7;
+  color: var(--color-muted-foreground);
+  @media (width >= 48rem) {
+    font-size: 1.0625rem; /* 17px */
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================
+   ANIMAÇÕES
+========================= */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes service-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
