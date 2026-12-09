@@ -27,7 +27,7 @@ export default function Hero({ dict }: { dict: Dictionary }) {
 
   return (
     <section id="hero" className="relative bg-background text-foreground pt-24 md:pt-31 pb-16 md:pb-24">
-      <div className="container-custom grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)] lg:gap-6 lg:min-h-[min(calc(100svh-9rem),96px)]">
+      <div className="container-custom grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)] lg:gap-6 lg:min-h-[min(calc(100svh-9rem),960px)]">
         {/* Cartão de texto (primeiro no mobile) */}
         <Card className="lg:order-2">
           <div className="flex h-full flex-col justify-center lg:px-4 xl:px-8">

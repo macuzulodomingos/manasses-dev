@@ -1,6 +1,7 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { mailtoLink, navLinks, siteConfig, whatsappLink } from "@/lib/site-config";
 import type { Dictionary } from "@/lib/i18n";
+import CurrentYear from "@/components/CurrentYear";
 
 const socialLinks = [
   { icon: Github, href: siteConfig.github, label: "GitHub" },
@@ -80,7 +81,7 @@ const Footer = ({ dict }: { dict: Dictionary }) => {
 
         <div className="pt-8 border-t border-border">
           <p className="text-sm text-muted-foreground text-center sm:text-left">
-            © {currentYear} {siteConfig.name}. {t.rights}
+            © <CurrentYear buildYear={currentYear} /> {siteConfig.name}. {t.rights}
           </p>
         </div>
       </div>
