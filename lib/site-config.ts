@@ -13,8 +13,6 @@ function getSiteUrl() {
   return "http://localhost:3000";
 }
 
-// Fonte única de verdade para marca e contactos.
-// TODO: substituir email, github e linkedin pelos valores reais.
 export const siteConfig = {
   name: "Inforsses",
   url: getSiteUrl(),
